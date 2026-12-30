@@ -1,0 +1,26 @@
+flowchart TB
+    U["User / Assessment Tester"]
+    subgraph AWS["AWS - ap-south-1"]
+        subgraph VPC["Custom VPC - 10.1.0.0/16"]
+            EKS["Amazon EKS"]
+            subgraph K8S["Kubernetes"]
+                SVC["ClusterIP Service :80"]
+                APP["Task Board v2 Pods\nPython :8080\n2-5 replicas"]
+                HPA["HPA\nCPU target 60%"]
+                NP["NetworkPolicies\nIngress and egress restrictions"]
+                TOOLS["tools namespace\nTest clients"]
+            end
+            RDS["Private Amazon RDS\nPostgreSQL database"]
+            EKS --> SVC
+            SVC --> APP
+            HPA -. scales .-> APP
+            NP -. restricts .-> APP
+            TOOLS --> SVC
+            APP -->|"TCP 5432"| RDS
+        end
+        S3["S3 Terraform remote state\nState locking"]
+    end
+    U --> SVC
+    TF["Terraform"] --> EKS
+    TF --> RDS
+    TF --> S3

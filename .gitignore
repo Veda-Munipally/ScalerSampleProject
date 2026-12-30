@@ -1,0 +1,22 @@
+# Terraform working files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfplan
+crash.log
+crash.*.log
+
+# Sensitive Terraform variables
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Local secrets and environment files
+.env
+.env.*
+
+# Python virtual environment and cache
+.venv/
+__pycache__/
+*.pyc
